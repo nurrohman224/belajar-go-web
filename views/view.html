@@ -1,0 +1,40 @@
+{{define "form"}}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Input Message</title>
+    </head>
+    <body>
+        <form method="post" action="/process" enctype="multipart/form-data">
+            <label>Name :</label>
+            <input type="text" placeholder="Name" name="name" required />
+            <br/>
+            <label>Message :</label>
+            <input type="text" placeholder="Message" name="message" required />
+            <br/>
+
+            <label>File :</label>
+            <input type="file" name="file" required/> 
+            <br/>
+            <label>Renam to :</label>
+            <input type="text" name="alias" />
+            <br/>
+            
+            <button type="submit">Process</button>
+        </form>
+    </body>
+</html>
+{{end}}
+
+{{define "result"}}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Show Message</title>
+    </head>
+    <body>
+        <h1>Hello {{.name}}</h1>
+        <p>{{.message}}</p>
+    </body>
+</html>
+{{end}}

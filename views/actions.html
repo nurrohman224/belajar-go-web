@@ -1,0 +1,49 @@
+<html>
+    <head>
+        <title>Learnig html/template Actions</title>
+    </head>
+    <body>
+        <table>
+            <tr>
+                {{/* example how to use */}}
+                <td>{{"Name"}}</td>
+                <td>: {{.Name}}</td>
+            </tr>
+            <tr>
+                <td>Gender</td>
+                {{$gender := .Gender}}
+                <td style="text-transform: capitalize;">: {{$gender}}</td>
+            </tr>
+
+            <tr>
+                <td>Hobbies</td>
+                <!-- perulangan -->
+                <td>:
+                    {{range $index, $elem := .Hobbies}}
+                        {{$elem}},
+                    {{end}}
+                </td>
+            </tr>
+
+            <tr>
+                <td>Affiliation</td>
+                <td>: {{.Info.Affiliation}} ({{.Info.GetAffiliationDetailInfo}}) </td>
+            </tr>
+
+            {{with .Info}}
+            <tr>
+                <td>Address</td>
+                <td>: {{.Address}}</td>
+            </tr>
+            {{end}}
+            
+            {{if eq .Name "Bruce Wayne"}}
+            <tr>
+                <td colspan="2" style="font-weight: bold;">I'm the Superman!</td>
+            </tr>
+            {{end}}
+        </table>
+
+        <p>{{.}}</p>
+    </body>
+</html>

@@ -1,0 +1,17 @@
+{{define "about"}}
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <!-- <title>{{.title}}</title>
+        <link rel="stylesheet" href="/static/site.css" /> -->
+        {{template "_header"}}
+    </head>
+    <body>
+        <!-- <p>Welcome {{.name}}</p> -->
+         {{template "_message"}}
+         <p>Page: About</p>
+         <p>Welcome {{.name}}</p>
+    </body>
+</html>
+{{end}}
